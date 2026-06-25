@@ -1,6 +1,5 @@
 <?php
 
-// Автозагрузка классов (если используете Composer)
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
     $base_dir = __DIR__ . '/../src/';
@@ -18,8 +17,6 @@ spl_autoload_register(function ($class) {
     }
 });
 
-// Подключение к БД
 require_once __DIR__ . '/../src/config/database.php';
 
-// Маршруты
 require_once __DIR__ . '/../src/routes.php';

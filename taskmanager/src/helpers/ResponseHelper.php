@@ -5,9 +5,7 @@ namespace App\helpers;
 
 class ResponseHelper
 {
-    /**
-     * Отправка JSON ответа
-     */
+
     public static function json($data, $statusCode = 200)
     {
         header('Content-Type: application/json');
@@ -16,9 +14,6 @@ class ResponseHelper
         exit;
     }
 
-    /**
-     * Успешный ответ
-     */
     public static function success($message, $data = null, $statusCode = 200)
     {
         $response = ['message' => $message];
@@ -28,17 +23,12 @@ class ResponseHelper
         self::json($response, $statusCode);
     }
 
-    /**
-     * Ошибка
-     */
+
     public static function error($message, $statusCode = 400)
     {
         self::json(['error' => $message], $statusCode);
     }
 
-    /**
-     * Валидация данных задачи
-     */
     public static function validateTask($data)
     {
         $errors = [];

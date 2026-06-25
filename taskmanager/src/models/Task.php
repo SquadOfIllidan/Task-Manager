@@ -17,9 +17,6 @@ class Task
         $this->db = Database::getInstance()->getConnection();
     }
 
-    /**
-     * Создание задачи
-     */
     public function create($data)
     {
         $sql = "INSERT INTO tasks (title, description, due_date, create_date, priority, category, status) 
@@ -39,21 +36,16 @@ class Task
         return $this->db->lastInsertId();
     }
 
-    /**
-     * Получение всех задач с поиском и сортировкой
-     */
     public function getAll($search = null, $sort = null)
     {
         $sql = "SELECT * FROM tasks WHERE 1=1";
         $params = [];
 
-        // Поиск по названию
         if ($search) {
             $sql .= " AND title LIKE :search";
             $params[':search'] = "%$search%";
         }
 
-        // Сортировка
         if ($sort === 'due_date') {
             $sql .= " ORDER BY due_date ASC";
         } elseif ($sort === 'created_at') {
@@ -68,9 +60,6 @@ class Task
         return $stmt->fetchAll();
     }
 
-    /**
-     * Получение задачи по ID
-     */
     public function getById($id)
     {
         $sql = "SELECT * FROM tasks WHERE id = :id";
@@ -80,9 +69,6 @@ class Task
         return $stmt->fetch();
     }
 
-    /**
-     * Обновление задачи
-     */
     public function update($id, $data)
     {
         $sql = "UPDATE tasks SET ";
@@ -124,9 +110,6 @@ class Task
         return $stmt->execute($params);
     }
 
-    /**
-     * Удаление задачи
-     */
     public function delete($id)
     {
         $sql = "DELETE FROM tasks WHERE id = :id";

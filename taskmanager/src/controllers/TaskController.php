@@ -15,22 +15,16 @@ class TaskController
         $this->taskModel = new Task();
     }
 
-    /**
-     * Создание задачи
-     * POST /api/tasks
-     */
     public function create()
     {
         $data = json_decode(file_get_contents('php://input'), true);
 
-        // Валидация
         $errors = ResponseHelper::validateTask($data);
         if (!empty($errors)) {
             ResponseHelper::error(implode(', ', $errors), 400);
             return;
         }
 
-        // Установка значений по умолчанию
         $data['create_date'] = $data['create_date'] ?? date('Y-m-d H:i:s');
         $data['status'] = $data['status'] ?? 0;
 
@@ -42,10 +36,6 @@ class TaskController
         }
     }
 
-    /**
-     * Получение списка задач
-     * GET /api/tasks
-     */
     public function getAll()
     {
         $search = $_GET['search'] ?? null;
@@ -54,7 +44,6 @@ class TaskController
         try {
             $tasks = $this->taskModel->getAll($search, $sort);
 
-            // Преобразование статуса в читаемый вид
             foreach ($tasks as &$task) {
                 $task['status_text'] = $task['status'] ? 'выполнена' : 'не выполнена';
             }
@@ -65,10 +54,6 @@ class TaskController
         }
     }
 
-    /**
-     * Получение задачи по ID
-     * GET /api/tasks/{id}
-     */
     public function getById($id)
     {
         try {
@@ -79,7 +64,6 @@ class TaskController
                 return;
             }
 
-            // Добавление текстового статуса
             $task['status_text'] = $task['status'] ? 'выполнена' : 'не выполнена';
 
             ResponseHelper::json($task, 200);
@@ -88,22 +72,16 @@ class TaskController
         }
     }
 
-    /**
-     * Обновление задачи
-     * PUT /api/tasks/{id}
-     */
     public function update($id)
     {
         $data = json_decode(file_get_contents('php://input'), true);
 
-        // Проверка существования задачи
         $task = $this->taskModel->getById($id);
         if (!$task) {
             ResponseHelper::error('Task not found', 404);
             return;
         }
 
-        // Частичная валидация
         if (isset($data['title']) && strlen($data['title']) > 255) {
             ResponseHelper::error('Название не должно превышать 255 символов', 400);
             return;
@@ -122,13 +100,8 @@ class TaskController
         }
     }
 
-    /**
-     * Удаление задачи
-     * DELETE /api/tasks/{id}
-     */
     public function delete($id)
     {
-        // Проверка существования задачи
         $task = $this->taskModel->getById($id);
         if (!$task) {
             ResponseHelper::error('Task not found', 404);
